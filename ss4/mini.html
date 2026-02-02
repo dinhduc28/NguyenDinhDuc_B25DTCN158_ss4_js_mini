@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library System</title>
+</head>
+<body>
+<script>
+
+let loginAttempts = 0;
+let isAuthenticated = false;
+
+while (loginAttempts < 3) {
+  let username = prompt("Mời bạn nhập tài khoản:");
+  let password = prompt("Mời bạn nhập mật khẩu:");
+
+  if (username === "admin" && password === "12345") {
+    alert("Đăng nhập thành công!");
+    isAuthenticated = true;
+    break;
+  } else {
+    loginAttempts++;
+    let remaining = 3 - loginAttempts;
+
+    if (username !== "admin" && password !== "12345") {
+      alert(`Sai cả tài khoản và mật khẩu! Bạn còn ${remaining} lần thử.`);
+    } else if (username !== "admin") {
+      alert(`Sai tài khoản! Bạn còn ${remaining} lần thử.`);
+    } else {
+      alert(`Sai mật khẩu! Bạn còn ${remaining} lần thử.`);
+    }
+  }
+}
+
+if (!isAuthenticated) {
+  alert("Tài khoản đã bị khóa do nhập sai quá 3 lần!");
+} else {
+
+  let choice;
+  do {
+    let menu = "--- HỆ THỐNG QUẢN TRỊ THƯ VIỆN ---\n";
+    menu += "1. Phân loại mã số sách (Chẵn/Lẻ)\n";
+    menu += "2. Thiết kế sơ đồ kho sách\n";
+    menu += "3. Dự toán phí bảo trì sách\n";
+    menu += "4. Tìm mã số sách may mắn\n";
+    menu += "5. Thoát\n";
+    menu += "Nhập lựa chọn (1-5):";
+
+    choice = Number(prompt(menu));
+
+    
+    if (choice === 1) {
+      let totalBooks = 0;
+      let evenBooks = 0;
+      let oddBooks = 0;
+
+      alert("Nhập mã sách (Nhập 0 để dừng):");
+
+      while (true) {
+        let bookId = Number(prompt("Nhập mã số sách:"));
+
+        if (isNaN(bookId)) {
+          alert("Vui lòng nhập số hợp lệ!");
+          continue;
+        }
+        if (bookId === 0) break;
+
+        totalBooks++;
+        if (bookId % 2 === 0) {
+          evenBooks++;
+        } else {
+          oddBooks++;
+        }
+      }
+
+      console.log("--- Phân loại mã sách ---");
+      console.log("Tổng:", totalBooks);
+      console.log("Mã chẵn:", evenBooks);
+      console.log("Mã lẻ:", oddBooks);
+      alert("Xem kết quả trong Console (F12)");
+    }
+
+  
+    else if (choice === 2) {
+      let rows = Number(prompt("Nhập số hàng:"));
+      let cols = Number(prompt("Nhập số cột:"));
+
+      if (rows <= 0 || cols <= 0 || isNaN(rows) || isNaN(cols)) {
+        alert("Dữ liệu không hợp lệ!");
+      } else {
+        console.log(`--- Sơ đồ kho (${rows}x${cols}) ---`);
+        for (let i = 1; i <= rows; i++) {
+          let row = "";
+          for (let j = 1; j <= cols; j++) {
+            row += `[${i}-${j}]`;
+            if (i === j) row += "(Ưu tiên)";
+            row += "  ";
+          }
+          console.log(row);
+        }
+        alert("Đã in sơ đồ ra Console");
+      }
+    }
+
+    else if (choice === 3) {
+      let quantity = Number(prompt("Nhập số lượng sách:"));
+      let cost = Number(prompt("Phí bảo trì 1 cuốn:"));
+      let years = Number(prompt("Số năm dự toán:"));
+
+      if (isNaN(quantity) || isNaN(cost) || isNaN(years)) {
+        alert("Dữ liệu phải là số!");
+      } else {
+        console.log("--- Dự toán phí bảo trì ---");
+        for (let year = 1; year <= years; year++) {
+          let total = quantity * cost;
+          console.log(`Năm ${year}: ${total.toLocaleString()} VNĐ`);
+          cost *= 1.1;
+        }
+        alert("Xem kết quả trong Console");
+      }
+    }
+
+   
+    else if (choice === 4) {
+      let n = Number(prompt("Nhập N:"));
+      let count = 0;
+      let list = "";
+
+      if (n <= 0 || isNaN(n)) {
+        alert("N không hợp lệ!");
+      } else {
+        for (let i = 1; i <= n; i++) {
+          if (i % 3 === 0 && i % 5 !== 0) {
+            list += i + " ";
+            count++;
+          }
+        }
+        console.log("Mã may mắn:", list || "Không có");
+        console.log("Tổng:", count);
+        alert(`Tìm thấy ${count} mã may mắn`);
+      }
+    }
+
+    else if (choice === 5) {
+      alert("Đăng xuất hệ thống!");
+    }
+
+    else {
+      alert("Lựa chọn không hợp lệ!");
+    }
+
+  } while (choice !== 5);
+}
+</script>
+</body>
+</html>

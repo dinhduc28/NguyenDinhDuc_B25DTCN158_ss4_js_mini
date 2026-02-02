@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+//         Yêu cầu: Viết một chương trình duyệt các số tự nhiên từ 1 đến 50.
+// Nhiệm vụ:
+// Với mỗi số, kiểm tra:
+// Nếu số chia hết cho 3: In ra "Fizz".
+// Nếu số chia hết cho 5: In ra "Buzz".
+// Nếu số chia hết cho cả 3 và 5: In ra "FizzBuzz".
+// Trường hợp còn lại: In chính số đó.
+// Sau khi vòng lặp kết thúc, hãy tính và in ra Tổng của tất cả các số đã in ra chữ "Fizz" (tức là tổng các số chia hết cho 3 nhưng không chia hết cho 5) trong khoảng từ 1 đến 50.
+let n;
+
+
+do {
+    n = parseInt(prompt("Nhập số tự nhiên từ 1 đến 50:"));
+    if (n < 1 || n > 50 || isNaN(n)) {
+        alert("Nhập sai! Vui lòng nhập số từ 1 đến 50.");
+    }
+} while (n < 1 || n > 50 || isNaN(n));
+
+let sumFizz = 0;
+
+
+for (let number = 1; number <= n; number++) {
+
+    if (number % 3 === 0 && number % 5 === 0) {
+        console.log("FizzBuzz");
+    }
+    else if (number % 3 === 0) {
+        console.log("Fizz");
+        sumFizz += number; 
+    }
+    else if (number % 5 === 0) {
+        console.log("Buzz");
+    }
+    else {
+        console.log(number);
+    }
+}
+
+console.log("Tổng các số Fizz:", sumFizz);
+
+    </script>
+</body>
+</html>
